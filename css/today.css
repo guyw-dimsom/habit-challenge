@@ -1,0 +1,89 @@
+/* 화면 2. 오늘 체크 */
+.today-quote { margin: 0; }
+
+.today-countdown {
+  margin: 4px 0;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.today-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border: 2px solid var(--olive);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--green);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.today-check-big { min-height: 88px; }
+.today-check.is-on { background: var(--olive); color: #fff; }
+.today-check:disabled { opacity: 0.5; cursor: default; }
+.today-check.is-saving { border-style: dashed; opacity: 0.7; cursor: progress; }
+.today-check:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+.today-check-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+.today-check-text { flex: 1; min-width: 0; }
+.today-check-name { display: block; font-weight: 800; font-size: 1.05rem; }
+.today-check-sub { display: block; font-size: 0.85rem; }
+.today-check-state { flex: none; font-size: 0.85rem; font-weight: 700; }
+
+/* 어제 보완: 두 버튼을 세로로, 작게 */
+.today-yesterday .today-check:last-child { margin-bottom: 0; }
+.today-yesterday .today-check-icon { width: 32px; height: 32px; font-size: 1rem; }
+
+.today-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.today-weekday { text-align: center; font-size: 0.75rem; color: var(--muted); }
+.today-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 62px;
+  padding: 2px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  line-height: 1.2;
+}
+.today-day-num { font-size: 0.7rem; color: var(--muted); }
+.today-day-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-weight: 800;
+}
+.today-day.is-required .today-day-stamp { background: var(--olive); color: #fff; }
+.today-day-bonus { min-height: 17px; font-size: 0.8rem; }
+.today-day.is-today { border: 2px solid var(--green); }
+.today-day.is-future { background: transparent; }
+.today-day.is-out { background: transparent; border-style: dashed; opacity: 0.45; }
+.today-legend { margin: 8px 0 0; }
+
+.today-rate-head h2 { margin-bottom: 8px; }
+.today-rate { margin-bottom: 12px; }
+.today-rate .row { margin-bottom: 4px; }
