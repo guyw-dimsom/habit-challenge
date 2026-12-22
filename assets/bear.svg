@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="운동 머리띠를 한 곰">
+  <circle cx="30" cy="30" r="17" fill="#A9774A"/>
+  <circle cx="90" cy="30" r="17" fill="#A9774A"/>
+  <circle cx="30" cy="30" r="8" fill="#E2BC8E"/>
+  <circle cx="90" cy="30" r="8" fill="#E2BC8E"/>
+  <circle cx="60" cy="66" r="44" fill="#A9774A"/>
+  <path d="M19 49 Q60 27 101 49 L98 39 Q60 15 22 39 Z" fill="#6B7B34"/>
+  <path d="M22 44 Q60 22 98 44" fill="none" stroke="#B5D16A" stroke-width="3"/>
+  <ellipse cx="60" cy="83" rx="23" ry="18" fill="#F2DDB8"/>
+  <circle cx="44" cy="62" r="5" fill="#2E2A22"/>
+  <circle cx="76" cy="62" r="5" fill="#2E2A22"/>
+  <ellipse cx="60" cy="75" rx="8" ry="6" fill="#2E2A22"/>
+  <path d="M60 81 V86 M50 87 Q60 96 70 87" fill="none" stroke="#2E2A22" stroke-width="3" stroke-linecap="round"/>
+</svg>
