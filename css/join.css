@@ -1,0 +1,14 @@
+/* 시작·선언, 내 선언 */
+.join-modes { display: flex; gap: 8px; margin-bottom: 14px; }
+.join-mode { flex: 1; padding-left: 8px; padding-right: 8px; }
+.join-mode[aria-pressed="true"] { background: var(--olive); color: #fff; }
+.join-mode:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.join-form .hint, .join-edit .hint { display: block; }
+.join-notice {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  font-size: 0.85rem;
+}
+.join-logout { margin-top: 4px; }
