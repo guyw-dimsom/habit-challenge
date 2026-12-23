@@ -87,3 +87,79 @@
 .today-rate-head h2 { margin-bottom: 8px; }
 .today-rate { margin-bottom: 12px; }
 .today-rate .row { margin-bottom: 4px; }
+
+/* ---- 겨울 배경과 눈 (오늘 화면에만 있음) ----
+ * 배경색은 헤더의 흐린 글자(--muted)와 대비 4.5:1 이상이 되는 밝기 */
+.today-snow {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #E3EEF7;
+  pointer-events: none;
+}
+.today-flake,
+.today-scene-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  animation-name: today-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.today-flake { box-shadow: 0 0 0 1px #B4CBE0; }
+.today-scene-flake { opacity: 0.85; animation-name: today-fall-scene; }
+
+/* ---- 장면 카드 ---- */
+.today-scene { padding: 0; overflow: hidden; }
+.today-scene-sky {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: linear-gradient(#0F1D3A, #2B4470);
+  pointer-events: none;
+}
+.today-scene-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.today-scene-snow { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.today-scene-caption {
+  margin: 0;
+  padding: 8px 12px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--green);
+}
+.today-deco,
+.today-bulb { display: none; }
+.today-deco.is-shown,
+.today-bulb.is-shown { display: inline; }
+
+.today-twinkle { animation: today-twinkle 1.8s ease-in-out infinite; }
+.today-twinkle-late { animation-delay: -0.9s; }
+.today-nose-glow { animation: today-twinkle 1.4s ease-in-out infinite; }
+.today-wave { transform-origin: 74px 132px; animation: today-wave 1.6s ease-in-out infinite; }
+
+@keyframes today-fall {
+  to { transform: translate3d(var(--dx), 110vh, 0); }
+}
+@keyframes today-fall-scene {
+  to { transform: translate3d(var(--dx), 210px, 0); }
+}
+@keyframes today-twinkle {
+  50% { opacity: 0.25; }
+}
+@keyframes today-wave {
+  50% { transform: rotate(-16deg); }
+}
+
+/* 움직임 줄이기: 눈은 흩어진 정지 무늬로 */
+@media (prefers-reduced-motion: reduce) {
+  .today-flake,
+  .today-scene-flake { top: var(--y); animation: none; }
+  .today-twinkle,
+  .today-nose-glow,
+  .today-wave { animation: none; }
+}
