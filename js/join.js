@@ -1,4 +1,4 @@
-/* 화면 1. 시작·선언(join)과 "내 선언" 탭(declaration). */
+/* 화면 1. 시작·선언(join)과 "내 목표" 탭(declaration). */
 (function () {
   'use strict';
 
@@ -70,7 +70,7 @@
               declarationFields('', '') +
               '<p class="hint">' + (late
                 ? '선언 수정 기간이 지나, 지금 입력한 내용은 등록 후 바꿀 수 없습니다.'
-                : '선언은 ' + App.formatDate(CONFIG.DECLARATION_DEADLINE) + '까지 "내 선언"에서 고칠 수 있습니다.') + '</p>' +
+                : '선언은 ' + App.formatDate(CONFIG.DECLARATION_DEADLINE) + '까지 "내 목표"에서 고칠 수 있습니다.') + '</p>' +
               '<p class="join-notice">' + PRIVACY + '</p>' +
             '</div>' +
             '<p class="error-text join-error" role="alert" hidden></p>' +
@@ -162,30 +162,94 @@
     }
   });
 
-  /* ---- 내 선언 ---- */
+  /* ---- 내 목표 (경로는 #/declaration) ---- */
+
+  /* 문장 만들기 도우미. 4개 칸은 저장하지 않고 선언 칸에 넣을 문장을 만드는 데만 쓴다 */
+  var HELPER = [
+    ['when', '언제', '퇴근 후'],
+    ['amount', '얼마나', '10분 이상'],
+    ['place', '어디서', '헬스장'],
+    ['what', '무엇을', '운동']
+  ];
+
+  function helperFields() {
+    return '<fieldset class="join-helper"><legend class="label">문장 만들기 도우미</legend>' +
+      HELPER.map(function (h) {
+        return '<label class="join-helper-row"><span>' + h[1] + '</span>' +
+          '<input class="input" type="text" name="helper-' + h[0] + '" autocomplete="off" ' +
+          'maxlength="' + CONFIG.DECLARATION_MAX + '" placeholder="예: ' + h[2] + '"></label>';
+      }).join('') +
+      '<p class="error-text join-helper-error" role="alert" hidden></p>' +
+      '<p class="hint join-helper-done" role="status" hidden>선언 칸에 넣었습니다. 확인한 뒤 저장을 눌러 주세요.</p>' +
+      '<button type="button" class="btn btn-block join-helper-insert">문장 넣기</button>' +
+    '</fieldset>';
+  }
+
+  function bindHelper(form) {
+    var errorBox = form.querySelector('.join-helper-error');
+    var done = form.querySelector('.join-helper-done');
+
+    function value(key) { return clean(form.elements['helper-' + key].value); }
+
+    function insert() {
+      done.hidden = true;
+      var rules = HELPER.map(function (h) {
+        return ['helper-' + h[0], filled, '"' + h[1] + '" 칸을 입력해 주세요.'];
+      });
+      if (!validate(form, rules, errorBox)) return;
+      // 칸에 쉼표, "에서", "한다"까지 적은 경우 겹치지 않게 뗀다
+      var place = value('place').replace(/\s*에서$/, '');
+      var what = value('what').replace(/\s*(한다|하기)\.?$/, '');
+      if (!place || !what) {
+        errorBox.textContent = '"어디서"와 "무엇을" 칸에 장소와 할 일을 입력해 주세요.';
+        errorBox.hidden = false;
+        return;
+      }
+      var sentence = '나는 ' + value('when').replace(/\s*,$/, '') + ', ' + value('amount') + ' ' +
+        place + '에서 매일 ' + what + ' 한다.';
+      if (sentence.length > CONFIG.DECLARATION_MAX) {
+        errorBox.textContent = '완성 문장이 ' + sentence.length + '자입니다. ' +
+          CONFIG.DECLARATION_MAX + '자 이내가 되도록 줄여 주세요.';
+        errorBox.hidden = false;
+        return;
+      }
+      form.elements.declaration.value = sentence;
+      done.hidden = false;
+    }
+
+    form.querySelector('.join-helper-insert').addEventListener('click', insert);
+    // 도우미 칸에서 Enter를 누르면 저장이 아니라 "문장 넣기"
+    form.querySelector('.join-helper').addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' || event.target.tagName !== 'INPUT') return;
+      event.preventDefault();
+      if (!event.isComposing) insert();
+    });
+  }
+
   function renderDeclaration(container, ctx, data) {
     var me = data.me;
     var editable = data.today <= CONFIG.DECLARATION_DEADLINE;
+    var deadline = CONFIG.DECLARATION_DEADLINE.split('-');
 
     container.innerHTML =
-      '<div class="card">' +
-        '<h2>' + App.esc(me.nickname) + '님의 선언</h2>' +
-        '<p class="quote join-view-declaration">' + App.esc(me.declaration) + '</p>' +
-        '<h3>보너스 챌린지</h3>' +
-        '<p class="join-view-bonus">' + App.esc(me.bonusHabit) + '</p>' +
-        '<p class="hint">' + (editable
-          ? App.formatDate(CONFIG.DECLARATION_DEADLINE) + '까지 고칠 수 있습니다.'
-          : '선언 수정 기간이 지났습니다.') + '</p>' +
-      '</div>' +
       (editable
         ? '<form class="card join-edit" novalidate>' +
-            '<h2>선언 고치기</h2>' +
+            '<h2>루틴 선언 설정</h2>' +
+            '<p class="hint">' + App.esc(me.nickname) + '님, ' +
+              App.formatDate(CONFIG.DECLARATION_DEADLINE) + '까지 고칠 수 있습니다.</p>' +
+            helperFields() +
             declarationFields(me.declaration, me.bonusHabit) +
             '<p class="join-notice">' + PRIVACY + '</p>' +
             '<p class="error-text join-error" role="alert" hidden></p>' +
             '<button type="submit" class="btn btn-primary btn-block">저장</button>' +
           '</form>'
-        : '') +
+        : '<div class="card">' +
+            '<h2>' + App.esc(me.nickname) + '님의 선언</h2>' +
+            '<p class="quote">' + App.esc(me.declaration) + '</p>' +
+            '<h3>보너스 챌린지</h3>' +
+            '<p>' + App.esc(me.bonusHabit) + '</p>' +
+            '<p class="hint">선언은 ' + (+deadline[1]) + '월 ' + (+deadline[2]) + '일에 확정되었습니다.</p>' +
+          '</div>') +
       '<button type="button" class="btn btn-block join-logout">로그아웃 (다른 사람으로 로그인)</button>';
 
     container.querySelector('.join-logout').addEventListener('click', function () {
@@ -196,6 +260,7 @@
     if (!form) return;
     var errorBox = form.querySelector('.join-error');
     var submit = form.querySelector('button[type="submit"]');
+    bindHelper(form);
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -204,15 +269,10 @@
         declaration: clean(form.elements.declaration.value),
         bonusHabit: clean(form.elements.bonusHabit.value)
       };
+      // 성공해도 다시 그리지 않고 입력란을 그대로 둔다(저장 중 추가 입력 보존)
       App.run(function () { return Store.saveProfile(params); }, {
         key: 'profile',
         button: submit,
-        onSuccess: function (saved) {
-          if (!ctx.isCurrent()) return;
-          // 입력란은 그대로 두고(저장 중 추가 입력 보존) 위의 표시만 갱신한다
-          container.querySelector('.join-view-declaration').textContent = saved.me.declaration;
-          container.querySelector('.join-view-bonus').textContent = saved.me.bonusHabit;
-        },
         onError: function (error) {
           if (error.code === 'PROFILE_LOCKED' && ctx.isCurrent()) App.refresh();
         }

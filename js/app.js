@@ -7,7 +7,7 @@
   var TABS = [
     { id: 'today', label: '오늘', icon: '✅' },
     { id: 'board', label: '현황', icon: '📊' },
-    { id: 'declaration', label: '내 선언', icon: '📝' }
+    { id: 'declaration', label: '내 목표', icon: '📝' }
   ];
   var current = null; // { id, seq }
   var seq = 0;
