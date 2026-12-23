@@ -10,7 +10,7 @@
     NICKNAME_MAX: 12,
     DECLARATION_MAX: 100,
     BONUS_MAX: 50,
-    API_URL: '',                        // Apps Script 웹 앱 URL. 비우면 시험(모의) 모드
+    API_URL: 'https://script.google.com/macros/s/AKfycbyy6UL5ql2z-vnIs7ZwkKH-BvqbAIBlz-Axchk6KmsSCwy9fzaeCMuE8ngtxgLtfY-C/exec', // Apps Script 웹 앱 URL. 비우면 시험(모의) 모드
     MOCK_JOIN_CODE: 'test'              // 시험 모드 전용 참여 코드 (실제 코드를 적지 말 것)
   });
   root.CONFIG = CONFIG;
